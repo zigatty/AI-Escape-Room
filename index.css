@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: #020408;
+  color: #e2e8f0;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: #050a0f; }
+::-webkit-scrollbar-thumb { background: #1a3040; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #254560; }
+
+/* CRT scan line effect */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.08) 2px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+}
+
+/* Terminal text */
+.terminal-text {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  line-height: 1.7;
+}
+
+/* Phosphor glow effect for narrative text */
+.narrative-glow {
+  color: #c8ffdc;
+  text-shadow: 0 0 8px rgba(0, 255, 100, 0.3);
+}
+
+/* Pulsing emergency light */
+@keyframes emergency-pulse {
+  0%, 100% { background-color: rgba(220, 38, 38, 0.08); }
+  50% { background-color: rgba(220, 38, 38, 0.04); }
+}
+
+.emergency-pulse {
+  animation: emergency-pulse 2s ease-in-out infinite;
+}
+
+/* Amber warning light */
+@keyframes amber-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.amber-pulse {
+  animation: amber-pulse 1.5s ease-in-out infinite;
+}
+
+/* Typewriter effect */
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.cursor-blink::after {
+  content: '█';
+  animation: blink-cursor 1s step-end infinite;
+  color: #00ff64;
+  font-size: 0.9em;
+}
+
+/* Room discovery animation */
+@keyframes room-reveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.room-reveal {
+  animation: room-reveal 0.5s ease-out forwards;
+}
+
+/* Log entry animation */
+@keyframes log-entry {
+  from { opacity: 0; transform: translateX(-8px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.log-entry {
+  animation: log-entry 0.3s ease-out forwards;
+}
+
+/* Hint reveal */
+@keyframes hint-reveal {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 200px; }
+}
+
+.hint-reveal {
+  animation: hint-reveal 0.4s ease-out forwards;
+  overflow: hidden;
+}
+
+/* Status bar glow */
+.status-glow {
+  box-shadow: 0 0 20px rgba(0, 255, 100, 0.05), inset 0 1px 0 rgba(0, 255, 100, 0.1);
+}
+
+/* Border glow effects */
+.border-glow-green {
+  box-shadow: 0 0 12px rgba(0, 255, 100, 0.15), inset 0 0 12px rgba(0, 255, 100, 0.05);
+}
+
+.border-glow-red {
+  box-shadow: 0 0 12px rgba(220, 38, 38, 0.2), inset 0 0 12px rgba(220, 38, 38, 0.05);
+}
+
+.border-glow-amber {
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.15), inset 0 0 12px rgba(245, 158, 11, 0.05);
+}
+
+/* Inventory item hover */
+.inv-item:hover {
+  box-shadow: 0 0 8px rgba(0, 255, 100, 0.2);
+}
+
+/* NPC dialog bubble */
+.npc-bubble {
+  position: relative;
+}
+.npc-bubble::before {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: -8px;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid rgba(30, 60, 50, 0.9);
+}
+
+/* Progress bar */
+@keyframes progress-fill {
+  from { width: 0; }
+}
+.progress-fill {
+  animation: progress-fill 1s ease-out;
+}
+
+/* Achievement pop */
+@keyframes achievement-pop {
+  0% { transform: translateY(-20px); opacity: 0; }
+  20% { transform: translateY(0); opacity: 1; }
+  80% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-20px); opacity: 0; }
+}
+.achievement-pop {
+  animation: achievement-pop 3s ease-in-out forwards;
+}
+
+/* Vignette */
+.vignette {
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.6) 100%);
+  pointer-events: none;
+}
